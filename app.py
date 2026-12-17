@@ -23,7 +23,8 @@ app.secret_key = os.getenv("SECRET_KEY")
 app.config["PERMANENT_SESSION_LIFETIME"] = timedelta(minutes=60)
 app.config["SESSION_COOKIE_HTTPONLY"] = True
 app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
-app.config["SESSION_COOKIE_SECURE"] = False
+app.config["SESSION_COOKIE_SECURE"] = True
+app.config["DEBUG"] = False
 
 csrf = CSRFProtect(app)
 
@@ -75,5 +76,6 @@ def rate_limitor(error):
 
 if __name__ == "__main__":
     init_db()
-    app.run(host="0.0.0.0", debug=True, port=5000)
+    port = int(os.environ.get('PORT', 5000))
+    app.run(host="0.0.0.0", port=port)
 
